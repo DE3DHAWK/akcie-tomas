@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tržní přehled – můj XTB watchlist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Tržní přehled</h1>
+      <p class="sub" id="today"></p>
+    </div>
+    <div class="top-actions">
+      <span class="updated" id="updated">Načítám…</span>
+      <button id="refresh" class="btn" title="Stáhnout čerstvá data">↻ Obnovit</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="error" class="error" hidden></div>
+
+    <section class="report panel" aria-labelledby="report-h">
+      <div class="panel-head">
+        <h2 id="report-h">Denní report</h2>
+        <button id="copy-report" class="btn btn-ghost">Kopírovat text</button>
+      </div>
+      <div id="report" class="report-body"><p class="muted">Sestavuji report…</p></div>
+    </section>
+
+    <section class="risk panel" aria-labelledby="risk-h">
+      <div class="panel-head">
+        <h2 id="risk-h">Křivka rizikovosti trhu</h2>
+        <span class="muted small">VIX + S&amp;P 500 · 0 = klid, 100 = panika</span>
+      </div>
+      <div class="risk-grid">
+        <div class="risk-gauge" id="risk-gauge"><p class="muted">Načítám…</p></div>
+        <div class="risk-chart"><canvas id="risk-canvas"></canvas></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="assets-h">
+      <h2 id="assets-h" class="section-h">Instrumenty</h2>
+      <div id="assets" class="assets"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="news-h">
+      <div class="panel-head">
+        <h2 id="news-h">Všechny novinky</h2>
+        <div id="news-filter" class="chips"></div>
+      </div>
+      <ul id="news-all" class="news news-all"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Ceny: Yahoo Finance (zpožděné až o 15 min, mohou se mírně lišit od kotací XTB, u CFD hlavně spread). Zprávy: Google News RSS.
+    Není to investiční doporučení.
+  </footer>
+
+  <template id="asset-tpl">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="a-name"></h3>
+          <div class="a-meta"><span class="badge a-type"></span> <span class="mono a-sym"></span></div>
+        </div>
+        <div class="a-price-box">
+          <div class="a-price mono">—</div>
+          <div class="a-change mono">—</div>
+        </div>
+      </div>
+      <div class="charts">
+        <figure><figcaption>Týden <span class="mono a-wk"></span></figcaption><div class="cbox"><canvas class="c-week"></canvas></div></figure>
+        <figure><figcaption>Měsíc <span class="mono a-mo"></span></figcaption><div class="cbox"><canvas class="c-month"></canvas></div></figure>
+      </div>
+      <ul class="news a-news"><li class="muted">Načítám novinky…</li></ul>
+    </article>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
